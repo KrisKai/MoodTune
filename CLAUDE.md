@@ -1,7 +1,7 @@
 # MoodTune - Emotion-Powered Music Generation & Recommendation
 
 ## What This Is
-Deep Learning final project (UAB Spring 2026). Webcam captures facial expression → classifies emotion with fine-tuned EfficientNet-B0 → LSTM generates a melody matching mood → recommends songs to improve mood. Streamlit web app. Two trained neural networks.
+Deep Learning final project (Spring 2026). Webcam captures facial expression → classifies emotion with fine-tuned EfficientNet-B0 → LSTM generates a melody matching mood → recommends songs to improve mood. Streamlit web app. Two trained neural networks.
 
 ## Quick Start
 ```bash

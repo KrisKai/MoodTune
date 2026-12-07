@@ -1,8 +1,8 @@
 # MoodTune: Emotion-Powered Music Generation and Recommendation
 
-**Course:** Deep Learning — UAB Spring 2026
+**Course:** Deep Learning — Spring 2026
 **Project Type:** Final Project
-**Authors:** Gary Do, Irshad Alam, Zayaan Waqar
+**Authors:** Khai Oanh Do (odo), Irshad Alam (ialam), Zayaan Waqar (zwaqar)
 
 ---
 

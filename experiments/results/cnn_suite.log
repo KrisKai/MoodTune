@@ -1,0 +1,23 @@
+>>> --arch small --epochs 30 --seed 0 --tag small_plain_s0
+[small_plain_s0] selected epoch 22 | test acc 0.6549 f1 0.6425 | TTA acc 0.6578 f1 0.6272
+>>> --arch small --epochs 30 --seed 1 --tag small_plain_s1
+[small_plain_s1] selected epoch 28 | test acc 0.6592 f1 0.6448 | TTA acc 0.6644 f1 0.6339
+>>> --arch small --epochs 30 --seed 2 --tag small_plain_s2
+[small_plain_s2] selected epoch 20 | test acc 0.6525 f1 0.6364 | TTA acc 0.6527 f1 0.6272
+>>> --arch small --epochs 30 --seed 0 --aug --tag small_aug_s0
+[small_aug_s0] selected epoch 27 | test acc 0.6638 f1 0.6243 | TTA acc 0.6661 f1 0.6242
+>>> --arch small --epochs 30 --seed 0 --aug --cw --tag small_aug_cw_s0
+[small_aug_cw_s0] selected epoch 26 | test acc 0.6404 f1 0.6062 | TTA acc 0.6439 f1 0.6101
+>>> --arch small --epochs 30 --seed 0 --aug --ls 0.1 --mixup --tag small_aug_ls_mix_s0
+[small_aug_ls_mix_s0] selected epoch 29 | test acc 0.6610 f1 0.6219 | TTA acc 0.6676 f1 0.6262
+>>> --arch small --epochs 30 --seed 0 --aug --cw --ls 0.1 --mixup --tag small_full_s0
+[small_full_s0] selected epoch 27 | test acc 0.6379 f1 0.5909 | TTA acc 0.6429 f1 0.5933
+>>> --arch small --epochs 30 --seed 1 --aug --cw --ls 0.1 --mixup --tag small_full_s1
+[small_full_s1] selected epoch 29 | test acc 0.6396 f1 0.5842 | TTA acc 0.6453 f1 0.5909
+>>> --arch small --epochs 30 --seed 2 --aug --cw --ls 0.1 --mixup --tag small_full_s2
+[small_full_s2] selected epoch 28 | test acc 0.6386 f1 0.5882 | TTA acc 0.6467 f1 0.5972
+>>> --arch resnet18 --size 96 --epochs 20 --bs 64 --lr 3e-4 --seed 0 --aug --cw --ls 0.1 --mixup --tag resnet18_96_full_s0
+[resnet18_96_full_s0] selected epoch 20 | test acc 0.6822 f1 0.6589 | TTA acc 0.6878 f1 0.6637
+>>> --arch effb0 --size 96 --epochs 20 --bs 64 --lr 3e-4 --seed 0 --aug --cw --ls 0.1 --mixup --tag effb0_96_full_s0
+[effb0_96_full_s0] selected epoch 15 | test acc 0.6768 f1 0.6498 | TTA acc 0.6824 f1 0.6563
+SUITE DONE

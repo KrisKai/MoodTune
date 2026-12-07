@@ -4,9 +4,12 @@
 
 A deep learning web app that captures your facial expression via webcam, detects your emotion using a fine-tuned EfficientNet-B0, generates an original melody with an emotion-conditioned LSTM, and recommends songs to improve how you feel. Two trained neural networks, fully local, no API calls.
 
-> Deep Learning Final Project — UAB Spring 2026
+> Deep Learning Final Project — Spring 2026
 
 ---
+
+> **CS 6375 (Machine Learning) final project:** the classification study in
+> `project_report.pdf` is reproduced by the scripts in [`experiments/`](experiments/README.md).
 
 ## Pipeline
 

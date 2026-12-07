@@ -1,0 +1,15 @@
+HOG-PCA: 1764-d -> 200-d PCA (0.701 var) in 16.9s
+  [HOG-PCA] RBF SVM {'C': 1.0, 'class_weight': None, 'gamma': 'scale'} val macro-F1=0.4179 (5.5s)
+  [HOG-PCA] RBF SVM {'C': 1.0, 'class_weight': None, 'gamma': 0.0025} val macro-F1=0.4042 (7.4s)
+  [HOG-PCA] RBF SVM {'C': 1.0, 'class_weight': 'balanced', 'gamma': 'scale'} val macro-F1=0.4484 (5.3s)
+  [HOG-PCA] RBF SVM {'C': 1.0, 'class_weight': 'balanced', 'gamma': 0.0025} val macro-F1=0.4235 (7.2s)
+  [HOG-PCA] RBF SVM {'C': 10.0, 'class_weight': None, 'gamma': 'scale'} val macro-F1=0.4604 (6.8s)
+  [HOG-PCA] RBF SVM {'C': 10.0, 'class_weight': None, 'gamma': 0.0025} val macro-F1=0.4273 (7.3s)
+  [HOG-PCA] RBF SVM {'C': 10.0, 'class_weight': 'balanced', 'gamma': 'scale'} val macro-F1=0.4596 (7.1s)
+  [HOG-PCA] RBF SVM {'C': 10.0, 'class_weight': 'balanced', 'gamma': 0.0025} val macro-F1=0.4273 (7.0s)
+  [HOG-PCA] RBF SVM {'C': 100.0, 'class_weight': None, 'gamma': 'scale'} val macro-F1=0.4608 (6.7s)
+  [HOG-PCA] RBF SVM {'C': 100.0, 'class_weight': None, 'gamma': 0.0025} val macro-F1=0.4273 (7.3s)
+  [HOG-PCA] RBF SVM {'C': 100.0, 'class_weight': 'balanced', 'gamma': 'scale'} val macro-F1=0.4611 (6.7s)
+  [HOG-PCA] RBF SVM {'C': 100.0, 'class_weight': 'balanced', 'gamma': 0.0025} val macro-F1=0.4273 (7.3s)
+==> [HOG-PCA] RBF SVM: best {'C': 100.0, 'class_weight': 'balanced', 'gamma': 'scale'} | test acc=0.5765 macro-F1=0.5706 | fit 356.2s
+Saved experiments/results/baselines.json

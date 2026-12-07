@@ -25,7 +25,7 @@ WHITE      = colors.white
 GREEN_HIGHLIGHT = HexColor('#e8f5e9')
 BLUE_LIGHT = HexColor('#e8eaf6')
 
-OUTPUT_PATH = "/Users/gary/Documents/uab/Spring2026/Deep-Learning/final project/docs/MoodTune_Report.pdf"
+OUTPUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "MoodTune_Report.pdf")
 
 # ── Page geometry ─────────────────────────────────────────────────────────────
 MARGIN        = 1 * inch
@@ -167,15 +167,14 @@ def build_story():
     story.append(Paragraph("MoodTune: Emotion-Powered Music Generation<br/>and Recommendation", s_main_title))
     story.append(Spacer(1, 0.2 * inch))
     story.append(HRFlowable(width="60%", thickness=2, color=NAVY, hAlign='CENTER', spaceAfter=16))
-    story.append(Paragraph("Deep Learning Final Project — UAB Spring 2026", s_subtitle))
+    story.append(Paragraph("Deep Learning Final Project — Spring 2026", s_subtitle))
     story.append(Spacer(1, 0.4 * inch))
-    story.append(Paragraph("Authors: Gary Do, Irshad Alam, Zayaan Waqar", s_author))
+    story.append(Paragraph("Authors: Khai Oanh Do (odo), Irshad Alam (ialam), Zayaan Waqar (zwaqar)", s_author))
     story.append(Paragraph("Date: April 2026", s_date))
     story.append(Spacer(1, 0.6 * inch))
     story.append(HRFlowable(width="40%", thickness=0.8, color=DARK_GRAY, hAlign='CENTER'))
     story.append(Spacer(1, 0.3 * inch))
     story.append(Paragraph(
-        "University of Alabama at Birmingham<br/>"
         "Department of Computer Science<br/>"
         "CS — Deep Learning",
         s_date))
@@ -800,7 +799,7 @@ def on_page(canvas, doc):
         canvas.setFont('Helvetica', 8)
         canvas.setFillColor(DARK_GRAY)
         canvas.drawString(MARGIN, PAGE_H - 0.55 * inch, "MoodTune: Emotion-Powered Music Generation and Recommendation")
-        canvas.drawRightString(PAGE_W - MARGIN, PAGE_H - 0.55 * inch, "UAB Deep Learning — Spring 2026")
+        canvas.drawRightString(PAGE_W - MARGIN, PAGE_H - 0.55 * inch, "Deep Learning — Spring 2026")
     # Footer
     canvas.setStrokeColor(NAVY)
     canvas.setLineWidth(0.5)
@@ -823,8 +822,8 @@ def main():
         topMargin=0.85 * inch,
         bottomMargin=0.85 * inch,
         title="MoodTune: Emotion-Powered Music Generation and Recommendation",
-        author="Gary Do, Irshad Alam, Zayaan Waqar",
-        subject="UAB Deep Learning Final Project — Spring 2026",
+        author="Khai Oanh Do (odo), Irshad Alam (ialam), Zayaan Waqar (zwaqar)",
+        subject="Deep Learning Final Project — Spring 2026",
     )
     story = build_story()
     doc.build(story, onFirstPage=on_page, onLaterPages=on_page)

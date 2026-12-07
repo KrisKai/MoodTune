@@ -1,0 +1,22 @@
+Saved experiments/results/eda.json
+n_train_full 28709
+n_train 25838
+n_val 2871
+n_test 7178
+class_counts_train_full {'angry': 3995, 'disgusted': 436, 'fearful': 4097, 'happy': 7215, 'neutral': 4965, 'sad': 4830, 'surprised': 3171}
+class_counts_test {'angry': 958, 'disgusted': 111, 'fearful': 1024, 'happy': 1774, 'neutral': 1233, 'sad': 1247, 'surprised': 831}
+imbalance_ratio_max_min 16.548165137614678
+majority_test_accuracy 0.24714405126776262
+pixel_mean 129.4733339525739
+pixel_std 65.04478229404026
+per_class_image_mean {'angry': 126.23132192149909, 'disgusted': 135.22697462729357, 'fearful': 135.51828986911156, 'happy': 129.43408913721413, 'neutral': 123.90031234264853, 'sad': 121.27624358393722, 'surprised': 146.25738203094886}
+per_class_image_std {'angry': 54.421174324768806, 'disgusted': 52.22288893407547, 'fearful': 54.682434421413156, 'happy': 53.14665028266073, 'neutral': 54.28858977865543, 'sad': 53.752087418895776, 'surprised': 55.19345700236472}
+n_near_blank_train 12
+near_blank_by_class {'angry': 7, 'disgusted': 0, 'fearful': 0, 'happy': 1, 'neutral': 2, 'sad': 1, 'surprised': 1}
+dup_groups_within_train 1035
+dup_images_within_train 2271
+dup_groups_conflicting_labels 39
+test_images_also_in_train 568
+test_overlap_with_different_label 16
+pca_components_for_90pct 104
+pca_components_for_95pct 258

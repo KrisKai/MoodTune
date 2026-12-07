@@ -195,7 +195,7 @@ with st.sidebar:
     4. 🎧 **Songs recommended** to improve mood
     """)
     st.divider()
-    st.caption("Deep Learning Final Project — UAB Spring 2026")
+    st.caption("Deep Learning Final Project — Spring 2026")
 
 
 # --- Load Models ---
@@ -415,7 +415,7 @@ if img_file is not None:
             st.markdown("---")
             st.markdown(
                 '<p style="text-align: center; color: #555; font-size: 0.85rem;">'
-                'Built with EfficientNet-B0 + LSTM | Deep Learning Final Project | UAB Spring 2026'
+                'Built with EfficientNet-B0 + LSTM | Deep Learning Final Project | Spring 2026'
                 '</p>',
                 unsafe_allow_html=True,
             )
