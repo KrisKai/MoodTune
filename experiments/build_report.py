@@ -1,9 +1,8 @@
 """Build project_report.pdf (CS 6375 final report) from experiment outputs.
 
 Every number in the report is read from results/*.json, so the PDF always matches
-the submitted results. The document is built twice: the first pass records the page
-on which each section starts, the second pass prints those page numbers in the
-checklist on page 1-2.
+the submitted results. The document is built in several passes so that figure and
+table numbers used in the text are resolved.
 
 Run:  .venv/bin/python experiments/build_report.py
 """
@@ -229,68 +228,6 @@ def story():
             f'({pct(E["test_images_also_in_train"] / E["n_test"])}) are pixel-identical copies of training '
             f'images. Models that can memorise score over 80% on those copies, which inflates their test '
             f'accuracy by up to 4.4 points and reverses one conclusion of the CNN ablation.', body)]
-
-    # ════════════════════ Checklist ════════════════════
-    s += H1('Completed checklist', 'checklist')
-    s += [P('Page numbers refer to this PDF; code paths are relative to '
-            '<font face="Mono" size="9">experiments/</font> in the code ZIP.', small)]
-    rows = [
-        ('<b>Common checklist</b>', ''),
-        ('State a focused objective', f'§1.1, {pg("s1_1")}'),
-        ('Identify project type and depth', f'§1.2, {pg("s1_2")}'),
-        ('Connect to CS 6375', f'§1.3, {pg("s1_3")}; Table {TABNO.get("concepts", "?")}'),
-        ('Explain the methods', f'§3, {pg("s3", "s3_end")}; <font face="Mono">baselines.py, cnn.py</font>'),
-        ('Use and acknowledge sources', f'§1.4 (sources, AI use), {pg("s1_4")}; references, {pg("refs")}'),
-        ('Make comparisons meaningful', f'§3.1 protocol, {pg("s3_1")}; {T("main")}, {pg("tab_main")}'),
-        ('Support claims with evidence', f'Tables 2–{TABNO.get("ablation", "?")}; Figs. 1–{len(FIGNO)}; '
-                                         f'{pg("s2", "s5_4")}'),
-        ('Analyze successes and failures', f'§4.2–4.3, §5.1–5.3, {pg("s4_2", "fig_failures")}; '
-                                           f'{F("failures")}'),
-        ('Discuss limitations and lessons', f'§5.4–5.5, {pg("s5_4", "s5_5")}'),
-        ('Make code reproducible', f'§6, {pg("s6")}; <font face="Mono">README.md, run_cnn_suite.sh, '
-                                   f'requirements-experiments.txt</font>'),
-        ('<b>Type 1 checklist</b>', ''),
-        ('Define task and dataset', f'§2.1, {pg("s2_1")}'),
-        ('Substantial EDA', f'§2.2, {pg("s2_2")}; {T("eda")}; <font face="Mono">eda.py</font>'),
-        ('Visualize the data', f'{F("dist")}–{FIGNO.get("samples", "?")} (classes, PCA, samples); {pg("fig_dist", "fig_samples")}'),
-        ('Preprocessing and feature engineering', f'§3.2, {pg("s3_2")}; pixel vs HOG comparison in '
-                                                  f'{T("main")}'),
-        ('Defensible evaluation split', f'§3.1, {pg("s3_1")}; <font face="Mono">common.py</font>'),
-        ('Compare multiple model families', f'§3.3–3.4, §4.1, {T("main")}; '
-                                            f'{pg("s3_3", "tab_main")}'),
-        ('Tune hyperparameters systematically', f'§3.5, {T("grid")}, {pg("s3_5")}; selected values in '
-                                                f'{T("main")}; '
-                                                f'<font face="Mono">baselines.py</font>'),
-        ('Appropriate metrics and visual results', f'§3.6, {pg("s3_6")}; seed std in {T("ablation")}; '
-                                                   f'{F("confusion")}, {pg("fig_confusion")}'),
-        ('Interpret comparisons and errors', f'§4.1–4.3, §5.3; overfitting {F("curves")}; important '
-                                             f'features {F("importance")}; failures {F("failures")}; '
-                                             f'runtime {T("main")}; {pg("s4_1", "fig_failures")}'),
-        ('Conclude with findings and limitations', f'§7, {pg("s7")}'),
-        ('<b>Final submission checklist</b>', ''),
-        ('Report PDF', f'this file, <font face="Mono">project_report.pdf</font> ({NPAGES} pages)'),
-        ('Completed checklist', 'this table; no item marked N/A'),
-        ('Code ZIP', '<font face="Mono">project_code.zip</font>; §6'),
-        ('Reproduction check', f'§6, {pg("s6")}: split rebuilt and one CNN run repeated from a clean copy '
-                               f'and fresh download; identical result'),
-        ('Final consistency check', f'§6, {pg("s6")}: all numbers generated from '
-                                    f'<font face="Mono">results/*.json</font>'),
-    ]
-    data = []
-    for a, b in rows:
-        if not b:
-            data.append([Paragraph(a, cell), ''])
-        else:
-            data.append([Paragraph('☑ ' + a, cell), Paragraph(b, cell)])
-    t = Table(data, colWidths=[0.36 * W, 0.64 * W])
-    st = [('LINEBELOW', (0, 0), (-1, -1), 0.25, colors.lightgrey),
-          ('TOPPADDING', (0, 0), (-1, -1), 1.1), ('BOTTOMPADDING', (0, 0), (-1, -1), 1.1),
-          ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]
-    for i, (a, b) in enumerate(rows):
-        if not b:
-            st += [('BACKGROUND', (0, i), (-1, i), LIGHT), ('SPAN', (0, i), (-1, i))]
-    t.setStyle(TableStyle(st))
-    s += [t, Spacer(0, 4)]
 
     s += RESULT_FREE_SECTIONS()
     s += RESULTS_SECTIONS()
